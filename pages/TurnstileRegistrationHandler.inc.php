@@ -1,0 +1,73 @@
+<?php
+
+/**
+ * @file plugins/generic/pkpTurnstile/pages/TurnstileRegistrationHandler.inc.php
+ *
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
+ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
+ *
+ * @class TurnstileRegistrationHandler
+ *
+ * @ingroup plugins_generic_pkpTurnstile
+ *
+ * @brief Registration handler that checks the Turnstile token before the
+ *  form's own checks, so a request without a token cannot find out which
+ *  email addresses or usernames are registered.
+ */
+
+import('lib.pkp.pages.user.RegistrationHandler');
+import('lib.pkp.classes.user.form.RegistrationForm');
+import('plugins.generic.pkpTurnstile.classes.TurnstileConfig');
+import('plugins.generic.pkpTurnstile.pages.TurnstileLoginHandler');
+
+class TurnstileRegistrationHandler extends RegistrationHandler {
+	/** @var PkpTurnstilePlugin */
+	private $plugin;
+
+	/**
+	 * The page router creates the handler from HANDLER_CLASS, so the plugin
+	 * comes from the registry.
+	 */
+	public function __construct() {
+		$this->plugin = PluginRegistry::getPlugin('generic', 'pkpturnstileplugin');
+		parent::__construct();
+	}
+
+	/**
+	 * @copydoc RegistrationHandler::register()
+	 *
+	 * @param PKPRequest $request
+	 */
+	public function register($args, $request) {
+		if (!$this->isSubmittedWithoutValidToken($request)) {
+			return parent::register($args, $request);
+		}
+
+		$this->validate(null, $request);
+		$this->setupTemplate($request);
+
+		$registrationForm = new RegistrationForm($request->getSite());
+		// Keep what the visitor typed, without running the form's own checks.
+		$registrationForm->readInputData();
+		$registrationForm->addError(PkpTurnstilePlugin::TOKEN_FIELD, __(TurnstileLoginHandler::ERROR_KEY));
+
+		return $registrationForm->display($request);
+	}
+
+	/**
+	 * Requests core answers without the form (not a POST, already logged in,
+	 * redirect to HTTPS) are left to core.
+	 */
+	private function isSubmittedWithoutValidToken(PKPRequest $request): bool {
+		if (!$request->isPost() || Validation::isLoggedIn()) {
+			return false;
+		}
+
+		if (Config::getVar('security', 'force_login_ssl') && $request->getProtocol() != 'https') {
+			return false;
+		}
+
+		return !$this->plugin->verifyRequest($request, TurnstileConfig::ACTION_REGISTER)->passed();
+	}
+}
