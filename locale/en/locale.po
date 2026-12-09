@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.generic.turnstile.displayName"
+msgstr "Cloudflare Turnstile"
+
+msgid "plugins.generic.turnstile.description"
+msgstr "Protects login, registration and lost password forms with Cloudflare Turnstile."
+
+msgid "plugins.generic.turnstile.settings.description"
+msgstr "Create a Turnstile widget in the Cloudflare dashboard (Turnstile → Add widget) and add the domain of every context to its hostnames. These settings apply to the whole site, including all contexts."
+
+msgid "plugins.generic.turnstile.settings.siteKey"
+msgstr "Site key"
+
+msgid "plugins.generic.turnstile.settings.secretKey"
+msgstr "Secret key"
+
+msgid "plugins.generic.turnstile.settings.secretKey.saved"
+msgstr "A secret key is saved. Leave this field empty to keep it."
+
+msgid "plugins.generic.turnstile.settings.forms"
+msgstr "Protected forms"
+
+msgid "plugins.generic.turnstile.settings.captchaOnLogin"
+msgstr "Login"
+
+msgid "plugins.generic.turnstile.settings.captchaOnRegister"
+msgstr "Registration"
+
+msgid "plugins.generic.turnstile.settings.captchaOnLostPassword"
+msgstr "Lost password"
+
+msgid "plugins.generic.turnstile.settings.enforceHostname"
+msgstr "Reject tokens created on a different hostname"
+
+msgid "plugins.generic.turnstile.settings.siteKeyRequired"
+msgstr "The site key is required."
+
+msgid "plugins.generic.turnstile.settings.secretKeyRequired"
+msgstr "The secret key is required."
+
+msgid "plugins.generic.turnstile.settings.conflict.recaptcha"
+msgstr "The built-in reCAPTCHA v2 is turned on in config.inc.php ([captcha] recaptcha = On). This plugin stays inactive, and these settings cannot be saved, until a server administrator turns it off."
+
+msgid "plugins.generic.turnstile.settings.conflict.altcha"
+msgstr "The built-in ALTCHA is turned on in config.inc.php ([captcha] altcha = On). This plugin stays inactive, and these settings cannot be saved, until a server administrator turns it off."
+
+msgid "plugins.generic.turnstile.settings.conflict.recaptchaV3"
+msgstr "The reCAPTCHA v3 plugin is enabled. This plugin stays inactive, and these settings cannot be saved, until reCAPTCHA v3 is disabled in the plugin list."
+
+msgid "plugins.generic.turnstile.settings.keyCheck.description"
+msgstr "When you save, the keys are checked with Cloudflare first. Complete the check shown above the buttons if Cloudflare asks. Keys that do not work are not saved, so a mistake cannot block every login."
+
+msgid "plugins.generic.turnstile.settings.keyCheck.secretRejected"
+msgstr "Cloudflare rejected the secret key for this site key. Check that the secret key is correct and comes from the same key pair as the site key. The settings were not saved."
+
+msgid "plugins.generic.turnstile.settings.keyCheck.siteKeyRefused"
+msgstr "Cloudflare refused the site key. Check that it is a Turnstile site key, copied in full, and that the widget is not disabled. The settings were not saved."
+
+msgid "plugins.generic.turnstile.settings.keyCheck.domain"
+msgstr "Cloudflare refused this site's address ({$hostname}). Add {$hostname} to the widget's hostnames in the Cloudflare dashboard, then save again. The settings were not saved."
+
+msgid "plugins.generic.turnstile.settings.keyCheck.browserUnreachable"
+msgstr "Your browser could not reach Cloudflare, so the keys could not be checked. Check that nothing blocks challenges.cloudflare.com, then save again. The settings were not saved."
+
+msgid "plugins.generic.turnstile.settings.keyCheck.serverUnreachable"
+msgstr "This server could not reach Cloudflare, so the keys could not be checked. Try again later. The settings were not saved."
+
+msgid "plugins.generic.turnstile.settings.keyCheck.expired"
+msgstr "The key check took too long. Save again. The settings were not saved."
+
+msgid "plugins.generic.turnstile.settings.conflictRequirement"
+msgstr "To use this plugin, the built-in captchas must be turned off (a server administrator sets recaptcha = Off and altcha = Off in the [captcha] section of config.inc.php), and the reCAPTCHA v3 plugin must be disabled."
+
+msgid "plugins.generic.turnstile.settings.conflictSaveBlocked"
+msgstr "The settings cannot be saved while another captcha is on ({$settings}). Turn it off first."
+
+msgid "plugins.generic.turnstile.log.inactiveWhileConflict"
+msgstr "Turnstile: plugin inactive because another captcha is on ({$settings})."
+
+msgid "plugins.generic.turnstile.log.verificationProblem"
+msgstr "Turnstile: {$reason} [{$errorCodes}]"
+
+msgid "plugins.generic.turnstile.settings.testKeys"
+msgstr "Cloudflare test keys are saved. Every visitor passes the check, so the forms are not protected. Use test keys only for testing."

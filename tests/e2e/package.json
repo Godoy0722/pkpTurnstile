@@ -1,0 +1,13 @@
+{
+  "name": "turnstile-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Playwright end-to-end tests for the Turnstile plugin (OJS/OMP/OPS).",
+  "scripts": {
+    "test": "playwright test --project=default",
+    "list": "playwright test --list"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
